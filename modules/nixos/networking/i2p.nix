@@ -32,23 +32,30 @@ in
   };
 
   config = mkIf cfg.enable {
+    warnings = [
+      ''
+        (i2pd)
+        services.i2pd currently has an unknown schema, the module for now is broken and is not recommended for use.
+      ''
+    ];
+
     services.i2pd = {
       enable = true;
-      enableIPv6 = true;
-      address = lib.mkDefault (if isMode "client" then "127.0.0.1" else "0.0.0.0");
-      notransit = lib.mkDefault (isMode "client");
+      #enableIPv6 = true;
+      #address = lib.mkDefault (if isMode "client" then "127.0.0.1" else "0.0.0.0");
+      #notransit = lib.mkDefault (isMode "client");
 
-      proto = {
-        httpProxy = {
-          port = 4444;
-          enable = true;
-        };
-
-        socksProxy = {
-          port = 4447;
-          enable = true;
-        };
-      };
+      #proto = {
+      #  httpProxy = {
+      #    port = 4444;
+      #    enable = true;
+      #  };
+      #
+      #  socksProxy = {
+      #    port = 4447;
+      #    enable = true;
+      #  };
+      #};
     };
   };
 }
