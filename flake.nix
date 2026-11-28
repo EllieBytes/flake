@@ -1,8 +1,9 @@
 {
   inputs = {
     # Base inputs.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-26.05-small";
+    #nixpkgs-legacy.url = "github:NixOS/nixpkgs/nixos-26.05";
+    #nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-26.05-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
