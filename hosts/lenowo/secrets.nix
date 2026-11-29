@@ -18,5 +18,9 @@ in
     "tskeys/auth-default" = {
       sopsFile = "${secretsPath}/tailscale.yaml";
     };
+
+    "root_passwords/default" = {
+      sopsFile = "${secretsPath}/global.yaml";
+    };
   };
 }

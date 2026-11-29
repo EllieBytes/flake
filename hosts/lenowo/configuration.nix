@@ -22,7 +22,6 @@
   profiles.laptop.enable = true;
 
   elliebytes = {
-    secrets.enable = true;
 
     compat.ios.enable = true;
     net.i2p.enable = true;
@@ -34,4 +33,6 @@
   };
 
   system.stateVersion = "26.05";
+
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 }

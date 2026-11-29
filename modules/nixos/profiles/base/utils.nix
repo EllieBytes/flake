@@ -22,7 +22,6 @@ in
       bat
       ripgrep
       fd
-      glances
       fzf
 
       # File handling.

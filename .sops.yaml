@@ -6,6 +6,7 @@ keys:
   - &ellie age1x5p299dg526ltj32cznc67tu0tsdc9tyuux2gpdv5vn39tppe3zsu4p2jh
 
   # Per host keys.
+  - &penske age1t6stmgt7ztzhzw3phqc34xrlexurwgs587jsp5fa50q97jg2mv8q7a8kk4
 
 creation_rules:
   - path_regex: ^secrets/tailscale\.yaml$
@@ -13,9 +14,14 @@ creation_rules:
       - age:
           - *ellie
 
+          - *penske
+
   # Global secrets (TO BE DECRYPTED BY EVERYONE!)
   - path_regex: secrets/[^/]+\.(yaml|json|env|ini|sha|key)$
     key_groups:
       - age:
           - *bootstrap-key
+
           - *ellie
+
+          - *penske
