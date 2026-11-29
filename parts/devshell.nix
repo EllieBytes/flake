@@ -1,3 +1,5 @@
+{ inputs, ... }:
+
 {
   perSystem = { pkgs, ... }: {
     devshells.default = {
@@ -5,6 +7,10 @@
         nixd
         nixfmt
         statix
+        sops
+        ssh-to-age
+        ssh-to-pgp
+        age
       ];
     };
   };

@@ -1,8 +1,21 @@
 keys:
-  - &ellie age18q8xwf8792qjjhn4324wmypvxvwk4mcjlfj78s2rklpd3kkwwyzq650kmw
+  # Global keys
+  - &bootstrap-key age1gwa60qp74lt6zs6h9lzay97f8tl2yaq57qd65v24vdca7z83agaszgdj4l
+
+  # Per person keys.
+  - &ellie age1x5p299dg526ltj32cznc67tu0tsdc9tyuux2gpdv5vn39tppe3zsu4p2jh
+
+  # Per host keys.
 
 creation_rules:
+  - path_regex: ^secrets/tailscale\.yaml$
+    key_groups:
+      - age:
+          - *ellie
+
+  # Global secrets (TO BE DECRYPTED BY EVERYONE!)
   - path_regex: secrets/[^/]+\.(yaml|json|env|ini|sha|key)$
     key_groups:
       - age:
+          - *bootstrap-key
           - *ellie
