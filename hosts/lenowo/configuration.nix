@@ -1,8 +1,11 @@
+{ config, ... }:
+
 {
   imports = [
     ./users.nix
     ./disk.nix
     ./hardware.nix
+    ./secrets.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -19,9 +22,15 @@
   profiles.laptop.enable = true;
 
   elliebytes = {
+    secrets.enable = true;
+
     compat.ios.enable = true;
     net.i2p.enable = true;
     net.i2p.mode = "client";
+
+    net.tailscale.enable = true;
+    net.tailscale.mode = "client";
+    net.tailscale.keyFile = config.sops.secrets."tskeys/auth-default".path;
   };
 
   system.stateVersion = "26.05";

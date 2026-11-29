@@ -1,4 +1,6 @@
+{ lib, ... }:
+
 {
-  name = "default";
-  scope = "default";
+  name = lib.mkDefault "default";
+  scope = lib.mkDefault "default";
 }
