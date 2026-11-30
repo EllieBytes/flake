@@ -21,6 +21,13 @@
     libreoffice
     onlyoffice-desktopeditors
     archipelago
+    logseq
+    visidata
+
+    iamb
+    element-desktop
+    weechat
+    halloy
 
     yaziPlugins.gvfs
   ];

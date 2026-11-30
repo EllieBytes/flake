@@ -9,9 +9,15 @@
         format = "msdos";
         partitions = [
           {
+            name = "boot";
+            start = "2M";
+            end = "1G";
+          }
+
+          {
             name = "swap";
-            start = "2MiB";
-            end = "4GiB";
+            start = "1G";
+            end = "5G";
             part-type = "primary";
             content = {
               type = "swap";
@@ -20,15 +26,22 @@
           }
 
           {
-            name = "root";
-            start = "4GiB";
+            name = "luks";
+            start = "5G";
             end = "100%";
-            part-type = "primary";
-            bootable = true;
             content = {
-              type = "filesystem";
-              format = "ext4";
-              mountpoint = "/";
+              type = "luks";
+              name = "crypted";
+              askPassword = true;
+              settings = {
+                allowDiscards = true;
+              };
+
+              content = {
+                type = "filesystem";
+                format = "ext4";
+                mountpoint = "/";
+              };
             };
           }
         ];

@@ -32,7 +32,7 @@
     net.tailscale.keyFile = config.sops.secrets."tskeys/auth-default".path;
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 }

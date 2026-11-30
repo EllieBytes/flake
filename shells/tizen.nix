@@ -14,7 +14,7 @@ in
       ncurses5
       openssl
       libxml2
-      libpng12
+      pkgs.libpng
       libusb1
       jdk17
       gnumake
@@ -24,8 +24,6 @@ in
       wget
       unzip
       xorg.libXext
-      gtk2
-      gtk2-x11
       glib
       xorg.libX11
       xorg.libXtst
