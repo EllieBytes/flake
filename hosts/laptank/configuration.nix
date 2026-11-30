@@ -9,6 +9,7 @@
     ./hardware.nix
     ./secrets.nix
     ./hardware.nix
+    ./users.nix
   ];
 
   nixpkgs.config.allowUnfree = true;

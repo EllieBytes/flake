@@ -1,9 +1,10 @@
 {
   inputs = {
     # Base inputs.
-    #nixpkgs-legacy.url = "github:NixOS/nixpkgs/nixos-26.05";
-    #nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-26.05-small";
+    nixpkgs-legacy.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-legacy-small.url = "github:NixOS/nixpkgs/nixos-26.05-small";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-26.11-small";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -13,7 +14,7 @@
     burrow.inputs.flake-parts.follows = "flake-parts";
 
     # NixOS inputs.
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     home-unstable.url = "github:nix-community/home-manager/master";
     home-unstable.inputs.nixpkgs.follows = "nixpkgs-unstable";
