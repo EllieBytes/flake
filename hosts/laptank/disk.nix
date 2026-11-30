@@ -12,6 +12,8 @@
             name = "boot";
             start = "2M";
             end = "1G";
+            bootable = true;
+            part-type = "primary";
           }
 
           {
@@ -29,6 +31,7 @@
             name = "luks";
             start = "5G";
             end = "100%";
+            part-type = "primary";
             content = {
               type = "luks";
               name = "crypted";

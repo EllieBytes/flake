@@ -72,5 +72,7 @@
       ];
 
       burrow.root = ./.;
+
+      burrow.builders.nixos.searchPaths.containers = ./containers;
     };
 }

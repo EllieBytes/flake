@@ -6,6 +6,7 @@
     ./desktop
     ./server
     ./laptop
+    ./container
   ];
 
   profiles.base.enable = lib.mkDefault true;

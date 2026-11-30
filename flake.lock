@@ -46,11 +46,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1794582757,
-        "narHash": "sha256-JQZR5+eYtnt5JYyx1HOrN+V1KGZOScdEWuM4eXiCcRE=",
+        "lastModified": 1796046040,
+        "narHash": "sha256-GJxNCDBFQiCRa/fMo4CAfl/mkuF60zYGfblCVJaDNBY=",
         "owner": "EllieBytes",
         "repo": "burrow",
-        "rev": "db31c3b91ffe208896798815647857b3626a368f",
+        "rev": "29f5845853c32e1e24c5e2f30591a1d91f45cda8",
         "type": "github"
       },
       "original": {

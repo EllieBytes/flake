@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, modulesPath, ... }:
 
 {
   imports = [
@@ -6,6 +6,7 @@
     ./hardware.nix
     ./secrets.nix
     ./users.nix
+    "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
   ];
 
   elliebytes = {
