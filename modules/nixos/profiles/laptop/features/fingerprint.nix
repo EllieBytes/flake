@@ -22,6 +22,5 @@ in
 {
   config = mkIfFeature "fingerprint" {
     services.fprintd.enable = true;
-    services.fprintd.tod.enable = lib.mkDefault true;
   };
 }
