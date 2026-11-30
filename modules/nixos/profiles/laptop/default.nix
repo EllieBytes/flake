@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./features
     ./power.nix
     ./hardware.nix
     ./services.nix
