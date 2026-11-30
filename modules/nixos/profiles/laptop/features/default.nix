@@ -12,7 +12,7 @@ in
     ./wwan.nix
   ];
 
-  options.profiles.desktop = {
+  options.profiles.laptop = {
     features = mkOption {
       type = listOf (enum [
         "fingerprint"
