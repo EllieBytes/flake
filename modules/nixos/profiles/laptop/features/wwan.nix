@@ -5,8 +5,8 @@
 }:
 
 let
-  inherit (lib) mkIf satisfied enumInList;
-
+  inherit (lib) mkIf;
+  inherit (lib.elliebytes) satisfied enumInList;
   # So that I may copy paste
   cfg = config.profiles.laptop;
   isFeature = enumInList cfg.features;
