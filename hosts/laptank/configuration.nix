@@ -44,4 +44,6 @@
   };
 
   system.stateVersion = "26.11";
+
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 }
