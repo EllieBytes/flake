@@ -1,0 +1,44 @@
+import org.gradle.internal.os.OperatingSystem
+
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+
+        String frcYear = '2026'
+        File frcHome
+
+        if (OperatingSystem.current().isWindows()) {
+            String publicFolder = System.getenv('PUBLIC')
+            if (publicFolder == null) {
+                publicFolder = "C:\\Users\\Public"
+            }
+
+            def homeRoot = new File(publicFolder, "wpilib")
+            frcHome = new File(homeRoot, frcYear)
+        } else if (System.getenv("IN_NIX_SHELL") != null) {
+            def shellPath = System.getEnv("NIX_FRC_WPILIB_HOME")
+            if (shellPath == null) {
+                throw GradleException("""
+                    You appear to be in a nix-shell. but WPILib was not found (are you in the right one?)
+                    try using `nix develop github:EllieBytes/flake#frc-cxx`
+                """)
+            }
+            frcHome = new File(shellPath, frcYear)
+        } else {
+            def userFolder = System.getProperty("user.home")
+            def homeRoot = new File(userFolder, "wpilib")
+            frcHome = new File(homeRoot, frcYear)
+        }
+
+        def frcHomeMaven = new File(frcHome, 'maven')
+
+        maven {
+            name 'frcHome'
+            url frcHomeMaven
+        }
+    }
+}
+
+Properties props = System.getProperties();
+props.setProperty("org.gradle.internal.native.headers.unresolved.dependencies.ignore", "true");
