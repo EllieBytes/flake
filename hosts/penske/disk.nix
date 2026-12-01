@@ -7,8 +7,8 @@
     compressImage = false;
     firmwarePartitionOffset = 16;
     postBuildCommands = ''
-      dd if=${pkgs.ubootOrangePi5Plus}/idbloader.img of=$img seek=64 conv=notrunc
-      dd if=${pkgs.ubootOrangePi5Plus}/u-boot.itb of=$img seek=16384 conv=notrunc
+      dd if="${pkgs.ubootOrangePi5Plus}/idbloader.img" of="$img" seek=64 conv=notrunc
+      dd if="${pkgs.ubootOrangePi5Plus}/u-boot.itb" of="$img" seek=16384 conv=notrunc
     '';
   };
 
