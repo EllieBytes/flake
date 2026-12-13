@@ -12,5 +12,6 @@ pkgs.mkShell {
     golangci-lint
     delve
     gotools
+    goreleaser
   ];
 }

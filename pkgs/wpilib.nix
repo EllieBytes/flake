@@ -8,6 +8,7 @@
   glib,
   nss,
   nspr,
+  libsm,
   dbus,
   atk,
   cups,
@@ -15,11 +16,22 @@
   gtk3,
   pango,
   cairo,
-  xorg,
+  libx11,
+  libxcomposite,
+  libxdamage,
+  libxext,
+  libxfixes,
+  libxrandr,
+  libxcb,
+  libice,
+  fontconfig,
+  freetype,
   mesa,
+  icu,
   expat,
   alsa-lib,
   autoPatchelfHook,
+  xvfb-run,
 }:
 
 stdenv.mkDerivation rec {
@@ -29,12 +41,14 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://packages.wpilib.workers.dev/installer/v${version}/Linux/WPILib_Linux-${version}.tar.gz";
-    hash = lib.fakeHash;
+    hash = "sha256-w2WRvgtdG3UzVlQ+Dmcq+dkTNfsmtf/LoxzwWvgpxlY=";
   };
 
   nativeBuildInputs = [
     autoPatchelfHook
     patchelf
+    icu
+    xvfb-run
   ];
 
   buildInputs = [
@@ -46,38 +60,48 @@ stdenv.mkDerivation rec {
     nspr
     dbus
     atk
+    libice
+    libsm
     cups
     libdrm
     gtk3
     pango
     cairo
-    xorg.libX11
-    xorg.libXcomposite
-    xorg.libXdamage
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXrandr
-    xorg.libxcb
+    libx11
+    libxcomposite
+    libxdamage
+    libxext
+    libxfixes
+    libxrandr
+    libxcb
+    fontconfig
+    freetype
     mesa
     expat
+    icu
     alsa-lib
   ];
 
   dontAutoPatchelf = true;
 
-  unpackPhase = ''
-    tar -xzf $src
-    cd WPILib_Linux-${version}
+  #unpackPhase = ''
+  #  tar -xzf $src
+  #  cd WPILib_Linux-${version}
+  #'';
+
+  patchPhase = ''
+    patchelf \
+          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+          --set-rpath "${lib.makeLibraryPath buildInputs}" \
+          ./WPILibInstaller
   '';
 
   buildPhase = ''
-    patchelf \
-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-      --set-rpath "${lib.makeLibraryPath buildInputs}" \
-      ./WPILibInstaller
-
     export HOME="$TMPDIR"
-    ./WPILibInstaller --cli --install-dir "$out" --no-vscode
+    export FONTCONFIG_FILE="${fontconfig.out}/etc/fonts/fonts.conf"
+    export LD_LIBRARY_PATH="${lib.makeLibraryPath buildInputs}"
+
+    xvfb-run -a ./WPILibInstaller --cli --install-dir "$out" --no-vscode
   '';
 
   installPhase = ''
