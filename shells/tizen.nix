@@ -14,7 +14,7 @@ in
       ncurses5
       openssl
       libxml2
-      pkgs.libpng
+      libpng
       libusb1
       jdk17
       gnumake
