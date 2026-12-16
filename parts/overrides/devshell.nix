@@ -74,7 +74,8 @@
               (if config.burrow.builders.devshell.settings.passInputs then { inherit inputs; } else { })
               // {
                 pkgs = config.flake.burrow.pkgs.${system};
-              };
+              }
+              // meta.specialArgs;
           in
           import path builtArgs;
       });

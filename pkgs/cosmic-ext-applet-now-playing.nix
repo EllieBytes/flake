@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/cosmic-utils/cosmic-ext-applet-now-playing";
     license = lib.licenses.gpl3Only;
     mainProgram = "cosmic-ext-applet-now-playing";
-    maintainers = with lib.maintainers; [ EllieBytes ];
+    # maintainers = with lib.maintainers; [ EllieBytes ];
     platforms = lib.platforms.linux;
   };
 })
