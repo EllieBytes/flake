@@ -17,7 +17,7 @@ let
     ;
 
   files = map (p: ./. + "/${p}") (
-    filter (x: (!isNull (match ".*\\.nix$" x) && (!elem x ignore))) attrNames (readDir ./.)
+    filter (x: (!isNull (match ".*\\.nix$" x) && (!elem x ignore))) (attrNames (readDir ./.))
   );
 in
 lib.extend (

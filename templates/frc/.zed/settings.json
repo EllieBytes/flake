@@ -1,0 +1,29 @@
+{
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/bin",
+    "**/.classpath",
+    "**/.project",
+    "**/.settings",
+    "**/.factorypath",
+    "**/*~",
+  ],
+  "lsp": {
+    "jdtls": {
+      "settings": {
+        "java": {
+          "configuration": {
+            "updateBuildConfiguration": "automatic",
+          },
+          "server": {
+            "launchMode": "Standard",
+          },
+        },
+      },
+    },
+  },
+}

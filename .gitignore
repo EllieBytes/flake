@@ -20,7 +20,7 @@
 *.ecdsa
 *.ecdsa-sk
 *.ed25519
-*.ed25519-sh
+*.ed25519-sk
 *.mldsa44-ed25519
 *.rsa
 
@@ -29,6 +29,9 @@
 *.sha512
 
 /secrets/decrypted/
+
+# 'Quick And Dirty' tests
+/.qad.*
 
 # Misc
 .DS_Store

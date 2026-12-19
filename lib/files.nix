@@ -1,23 +1,33 @@
-_:
+{ lib, ... }:
 
 let
   inherit (builtins)
     attrNames
     elem
     readDir
-    filter
+    match
     ;
 
-  ignoreFiles = [
+  inherit (lib) filterAttrs;
+
+  defaultIgnoreFiles = [
     "default.nix"
     "meta.nix"
+    "flake.nix"
   ];
 in
 rec {
+  isNix = name: (match "^.*\\.nix$" name) != null;
+
   namesToPath = dir: map (name: dir + "/${name}");
 
-  scanPath = dir: (namesToPath dir) (filter (name: !elem name ignoreFiles) (attrNames (readDir dir)));
+  scanPath = scanPathExcept defaultIgnoreFiles;
 
   scanPathExcept =
-    except: dir: (namesToPath dir) (filter (name: !elem name except) (attrNames (readDir dir)));
+    except: dir:
+    (namesToPath dir) (
+      attrNames (
+        filterAttrs (name: kind: (!(elem name except) && (isNix name)) || kind == "directory") (readDir dir)
+      )
+    );
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "label": "WPILib Desktop Debug",
+    "adapter": "Java",
+    "request": "launch",
+    "program": "${ZED_WORKTREE_ROOT}/build/libs/your-robot-project.jar",
+    "cwd": "${ZED_WORKTREE_ROOT}",
+    "build": {
+      "command": "./gradlew",
+      "args": ["simulateJava", "--debug-jvm"],
+    },
+  },
+  {
+    "label": "WPILib roboRIO Debug",
+    "adapter": "Java",
+    "request": "attach",
+    // You will have to change this probably.
+    // On the off chance you *actually want to use this*.
+    "hostName": "roborio-7674-frc.local",
+    "port": 8349,
+  },
+]
