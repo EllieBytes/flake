@@ -15,3 +15,5 @@ Managed by [burrow](https://github.com/EllieBytes/burrow)
 * Devshells
 * Pacakges
 * My lib
+
+A lot of this stuff is used by me, and completely free for you to remix, use, and enjoy for yourself.
