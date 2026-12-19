@@ -15,7 +15,7 @@
     "adapter": "Java",
     "request": "attach",
     // You will have to change this probably.
-    // On the off chance you *actually want to use this*.
+    // On the off chance you *actually want to use this with zed*.
     "hostName": "roborio-7674-frc.local",
     "port": 8349,
   },
