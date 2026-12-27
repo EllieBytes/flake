@@ -12,7 +12,6 @@ let
     mkOption
     types
     mapAttrs'
-    mkOverride
     mkBefore
     filterAttrs
     mapAttrsToList

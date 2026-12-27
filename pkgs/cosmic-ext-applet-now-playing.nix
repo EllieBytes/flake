@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   meta = {
-    changelog = "https://github.com/cosmic-utils/cosmic-ext-applet-now-playing/releases/tag/v0.2.1";
+    changelog = "https://github.com/cosmic-utils/cosmic-ext-applet-now-playing/releases/tag/v${finalAttrs.version}";
     description = "A small COSMIC panel applet that shows what is currently playing via MPRIS.";
     homepage = "https://github.com/cosmic-utils/cosmic-ext-applet-now-playing";
     license = lib.licenses.gpl3Only;
