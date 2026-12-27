@@ -1,3 +1,5 @@
+{ config, ... }:
+
 {
   users.users.ellie = {
     isNormalUser = true;
@@ -6,4 +8,6 @@
       "virt"
     ];
   };
+
+  users.users.root.hashedPasswordFile = config.sops.secrets."root_passwords/default".file;
 }
