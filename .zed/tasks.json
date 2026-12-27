@@ -1,0 +1,9 @@
+[
+  {
+    "label": "Statix Check Flake",
+    "command": "statix",
+    "args": ["check", "."],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  }
+]

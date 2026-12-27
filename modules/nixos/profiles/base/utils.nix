@@ -17,11 +17,20 @@ in
       vimAlias = true;
     };
 
+    programs.nh = {
+      enable = lib.mkDefault true;
+      flake = lib.mkDefault "github:EllieBytes/flake";
+      clean.enable = true;
+      clean.extraArgs = "--keep 5 --keep-since 7d";
+    };
+
     environment.systemPackages = with pkgs; [
       # Modern Unix.
       bat
       ripgrep
       fd
+      dust
+      duf
       fzf
 
       # File handling.

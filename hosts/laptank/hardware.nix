@@ -7,18 +7,20 @@
 
   nixpkgs.hostPlatform = "x86_64-linux";
 
-  boot.loader.grub.device = "/dev/sda";
+  boot = {
+    loader.grub.device = "/dev/sda";
 
-  boot.initrd.availableKernelModules = [
-    "xhci_pci"
-    "ehci_pci"
-    "ahci"
-    "usb_storage"
-    "sd_mod"
-    "rtsx_pci_sdmmc"
-  ];
+    initrd.availableKernelModules = [
+      "xhci_pci"
+      "ehci_pci"
+      "ahci"
+      "usb_storage"
+      "sd_mod"
+      "rtsx_pci_sdmmc"
+    ];
 
-  boot.kernelModules = [
-    "kvm-intel"
-  ];
+    kernelModules = [
+      "kvm-intel"
+    ];
+  };
 }
