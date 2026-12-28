@@ -1,0 +1,13 @@
+{
+  "itemGroup.temlatemod": "Example Mod Tab",
+  "block.temlatemod.example_block": "Example Block",
+  "item.temlatemod.example_item": "Example Item",
+
+  "temlatemod.configuration.title": "Temlate Mod Configs",
+  "temlatemod.configuration.section.temlatemod.common.toml": "Temlate Mod Configs",
+  "temlatemod.configuration.section.temlatemod.common.toml.title": "Temlate Mod Configs",
+  "temlatemod.configuration.items": "Item List",
+  "temlatemod.configuration.logDirtBlock": "Log Dirt Block",
+  "temlatemod.configuration.magicNumberIntroduction": "Magic Number Text",
+  "temlatemod.configuration.magicNumber": "Magic Number"
+}
